@@ -1,0 +1,8 @@
+.pageShell {
+  min-height: 100vh;
+  background: var(--background);
+}
+
+.main {
+  min-height: 70vh;
+}

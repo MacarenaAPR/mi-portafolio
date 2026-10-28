@@ -1,0 +1,22 @@
+.notFound {
+  display: grid;
+  min-height: 70vh;
+  place-items: center;
+  padding: 5rem 0;
+  text-align: center;
+}
+
+.notFound h1 {
+  max-width: 800px;
+  margin: 0.75rem auto 1rem;
+  font-family: var(--font-sans);
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+.notFound p:not(:global(.eyebrow)) {
+  margin-bottom: 2rem;
+  color: var(--text-secondary);
+}

@@ -1,0 +1,234 @@
+.skills {
+  padding: clamp(4rem, 7vw, 6rem) 0;
+  background: var(--color-bg-soft);
+}
+
+.heading {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.48fr);
+  gap: clamp(3rem, 7vw, 7rem);
+  align-items: end;
+  margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+  isolation: isolate;
+}
+
+.heading::before {
+  content: 'TOOLS.';
+  position: absolute;
+  top: 50%;
+  left: -0.04em;
+  z-index: -1;
+  color: rgba(109, 40, 217, 0.025);
+  font-family: var(--font-sans);
+  font-size: clamp(7.5rem, 14vw, 13.75rem);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 0.8;
+  pointer-events: none;
+  transform: translateY(-42%);
+  user-select: none;
+  white-space: nowrap;
+}
+
+.headingTitle :global(.eyebrow) {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.headingTitle :global(.eyebrow)::after {
+  content: '';
+  width: 3.25rem;
+  height: 1px;
+  background: rgba(109, 40, 217, 0.35);
+}
+
+.heading h2 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(3.25rem, 5vw, 5.5rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+
+.headingCopy > p:first-child {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.flowLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0.85rem 0 0;
+  color: var(--color-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.flowLegend b {
+  color: var(--color-purple);
+  font-weight: 700;
+}
+
+.groups {
+  border-top: 1px solid var(--color-text);
+}
+
+.group {
+  display: grid;
+  grid-template-columns: minmax(190px, 220px) minmax(150px, 180px) 1fr;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  min-height: 120px;
+  padding: 1.5rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  align-items: center;
+  background: transparent;
+  transition: background 250ms ease;
+}
+
+.group > * {
+  transition: transform 250ms ease;
+}
+
+.groupHeading {
+  display: flex;
+  gap: 0.55rem;
+  flex-direction: column;
+}
+
+.groupHeading span {
+  color: color-mix(in srgb, var(--color-purple) 65%, var(--color-text-secondary));
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition: color 250ms ease;
+}
+
+.groupHeading h3 {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.groupHeading h3 b {
+  display: inline-block;
+  margin-left: 0.45rem;
+  color: var(--color-purple);
+  font-weight: 700;
+  opacity: 0;
+  transform: translateX(-5px);
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.groupDescription {
+  max-width: 180px;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.group ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.group li {
+  padding: 0.42rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: rgba(109, 40, 217, 0.06);
+  color: #3d176e;
+  cursor: default;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.group li.featuredSkill {
+  border-color: rgba(109, 40, 217, 0.2);
+  background: rgba(109, 40, 217, 0.09);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover {
+    background: linear-gradient(90deg, rgba(109, 40, 217, 0.07), rgba(109, 40, 217, 0.015), transparent);
+  }
+
+  .group:hover > * {
+    transform: translateX(6px);
+  }
+
+  .group:hover .groupHeading span {
+    color: var(--color-purple);
+  }
+
+  .group:hover .groupHeading h3 b {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .group:hover li {
+    color: #32116d;
+  }
+
+  .group li:hover {
+    border-color: var(--color-purple);
+    background: #6d28d9;
+    color: var(--color-white);
+    transform: translateY(-2px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .heading {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 0.65fr);
+    gap: 2.5rem;
+  }
+
+  .group {
+    grid-template-columns: minmax(180px, 0.65fr) 1fr;
+    gap: 0.75rem 2rem;
+  }
+
+  .groupDescription {
+    max-width: none;
+  }
+
+  .group ul {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 767px) {
+  .heading {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .group {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+    min-height: 0;
+    padding: 1.75rem 0.5rem;
+  }
+
+  .groupHeading {
+    gap: 0.35rem;
+  }
+
+  .groupDescription {
+    max-width: none;
+  }
+}

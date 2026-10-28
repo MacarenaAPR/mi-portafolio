@@ -1,0 +1,29 @@
+.button {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 30;
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border: 1px solid var(--color-purple-dark);
+  border-radius: var(--radius-button);
+  background: var(--surface);
+  color: var(--color-purple-dark);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity var(--transition), transform var(--transition), background-color var(--transition), color var(--transition);
+}
+
+.button:hover {
+  background: var(--color-purple-dark);
+  color: var(--color-white);
+}
+
+.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
