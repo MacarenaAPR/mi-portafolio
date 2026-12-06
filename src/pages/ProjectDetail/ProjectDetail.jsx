@@ -29,6 +29,32 @@ const createThemeVariables = (project) => {
   }
 }
 
+const getValidYouTubeUrl = (value) => {
+  if (typeof value !== 'string' || !value.trim()) return null
+
+  try {
+    const url = new URL(value.trim())
+    const hostname = url.hostname.toLowerCase().replace(/^www\./, '')
+    const isWebUrl = url.protocol === 'https:' || url.protocol === 'http:'
+
+    if (!isWebUrl) return null
+
+    if (hostname === 'youtu.be') {
+      return url.pathname.split('/').filter(Boolean)[0] ? url.href : null
+    }
+
+    const isYouTubeHost = hostname === 'youtube.com' || hostname.endsWith('.youtube.com')
+    if (!isYouTubeHost) return null
+
+    const hasWatchId = url.pathname === '/watch' && Boolean(url.searchParams.get('v'))
+    const hasVideoPath = /^\/(embed|shorts|live)\/[^/]+/.test(url.pathname)
+
+    return hasWatchId || hasVideoPath ? url.href : null
+  } catch {
+    return null
+  }
+}
+
 const ProjectDetail = () => {
   const { slug } = useParams()
   const project = useMemo(() => projects.find((item) => item.slug === slug), [slug])
@@ -70,6 +96,7 @@ const ProjectDetail = () => {
 
   const projectMeta = [project.category, project.year].filter(Boolean).join(' · ')
   const caseStudyImage = project.heroImage ?? project.featuredImage ?? project.logo
+  const youtubeUrl = getValidYouTubeUrl(project.youtubeUrl)
 
   return (
     <article className={styles.caseStudy} style={projectTheme}>
@@ -88,6 +115,11 @@ const ProjectDetail = () => {
             {project.githubUrl && (
               <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
                 GitHub <span aria-hidden="true">↗</span>
+              </a>
+            )}
+            {youtubeUrl && (
+              <a href={youtubeUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+                <span aria-hidden="true">▶</span> Ver demostración
               </a>
             )}
           </div>

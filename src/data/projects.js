@@ -482,90 +482,11 @@ const projects = [
 
     gallery: [],
 
+    youtubeUrl: 'https://youtu.be/v0VNv2kDlzg',
+
     githubUrl: 'https://github.com/MacarenaAPR/Simtexx',
     }
-    ,
-    {
-        id: '7',
-        slug: 'kinesiologia',
-        title: 'Landing Kinesiología',
-        featured: false,
-        status: 'published',
-        category: 'Landing page · Salud',
-        logo: logoKinesiologia,
-        cardImage: logoKinesiologia,
-        heroImageScale: '88%',
-        theme: {
-          background: '#F8FCFC',
-          surface: '#EAF7F6',
-          surfaceAlt: '#EAF3FA',
-          text: '#163638',
-          mutedText: '#587174',
-          accent: '#0F746F',
-          accentText: '#0F625E',
-          accentContrast: '#FFFFFF',
-          accentSoft: '#DDF2F0',
-          border: '#CDE4E2',
-          footer: '#123F42',
-          footerText: '#F3FBFB',
-          footerAccent: '#7ED3CE',
-        },
-        accentColor: '#168A84',
-        accentSecondary: '#137CB6',
-        accentSoft: '#EAF7F6',
-        accentText: '#0F625E',
-        imageScale: '92%',
 
-        shortDescription:
-        'Landing page profesional para kinesiólogos enfocada en captación de pacientes y presentación de servicios.',
-
-        problem:
-        'Muchos profesionales de la salud no cuentan con una presencia digital que comunique claramente sus servicios y facilite el contacto con potenciales pacientes.',
-
-        solution:
-        'Diseñé y desarrollé una landing page moderna enfocada en transmitir confianza, presentar especialidades y facilitar la reserva de atención mediante una experiencia intuitiva y responsive.',
-
-        role:
-        'UX/UI Designer y Frontend Developer',
-
-        stack: [
-        'HTML5',
-        'CSS3',
-        'JavaScript',
-        'Bootstrap',
-        'GitHub',
-        'Vercel',
-        'Figma'
-        ],
-
-        features: [
-        'Presentación de servicios',
-        'Diseño responsive',
-        'Llamados a la acción (CTA)',
-        'Información profesional',
-        'Formulario de contacto',
-        'Optimización para dispositivos móviles'
-        ],
-
-        learnings: [
-        'Diseño de landing pages orientadas a conversión',
-        'Jerarquía visual y experiencia de usuario',
-        'Diseño responsive mobile-first',
-        'Optimización de interfaces para servicios de salud',
-        'Buenas prácticas de accesibilidad',
-        'Estructuración de contenido para captación de clientes'
-        ],
-
-        gallery: [],
-
-        demoUrl: 'https://landing-page-kinesiologia.vercel.app/',
-
-        githubUrl: 'https://github.com/MacarenaAPR/Landing-Page-kinesiologia',
-        }
-        
-
-
-  
 ]
 
 export default projects
